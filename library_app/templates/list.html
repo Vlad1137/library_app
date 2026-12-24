@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            {% if table == 'positions' %}💼 Должности
+            {% elif table == 'employees' %}👥 Сотрудники
+            {% elif table == 'books' %}📖 Книги
+            {% elif table == 'book_copies' %}🏷️ Экземпляры книг
+            {% elif table == 'users' %}🧑‍🎓 Пользователи
+            {% elif table == 'loans' %}📤 Выдачи
+            {% elif table == 'fines' %}💰 Штрафы
+            {% endif %}
+        </h1>
+        <p class="page-subtitle">Всего записей: {{ items|length }}</p>
+    </div>
+    <a href="/{{ table }}/add" class="btn btn-primary">+ Добавить запись</a>
+</div>
+
+{% if items %}
+<div class="table-wrapper">
+    <table class="data-table">
+        <thead>
+            <tr>
+                {% if table == 'positions' %}
+                    <th>ID</th><th>Наименование</th><th>Категория</th><th>Зарплата</th>
+                {% elif table == 'employees' %}
+                    <th>ID</th><th>ФИО</th><th>Телефон</th><th>Пол</th><th>Дата рождения</th><th>Должность</th>
+                {% elif table == 'books' %}
+                    <th>ID</th><th>Название</th><th>Автор</th>
+                {% elif table == 'book_copies' %}
+                    <th>ID</th><th>Штрих-код</th><th>Номер</th><th>Цена</th><th>Книга</th>
+                {% elif table == 'users' %}
+                    <th>ID</th><th>ФИО</th><th>Телефон</th><th>Категория</th>
+                {% elif table == 'loans' %}
+                    <th>ID</th><th>Пользователь</th><th>Сотрудник</th><th>Экземпляр</th><th>Выдана</th><th>Срок</th><th>Возврат</th><th>Статус</th>
+                {% elif table == 'fines' %}
+                    <th>ID</th><th>Выдача</th><th>Дней</th><th>Сумма</th><th>Оплачено</th><th>Дата</th>
+                {% endif %}
+                <th style="text-align:right">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items[:10] %}
+            <tr>
+                {% if table == 'positions' %}
+                    <td>{{ item.position_id }}</td>
+                    <td><strong>{{ item.title }}</strong></td>
+                    <td>{{ item.category or '—' }}</td>
+                    <td>{{ item.salary if item.salary is not none else '—' }}</td>
+                {% elif table == 'employees' %}
+                    <td>{{ item.employee_id }}</td>
+                    <td><strong>{{ item.full_name }}</strong></td>
+                    <td>{{ item.phone or '—' }}</td>
+                    <td>{{ item.gender or '—' }}</td>
+                    <td>{{ item.birth_date or '—' }}</td>
+                    <td>{{ item.position.title if item.position else '—' }}</td>
+                {% elif table == 'books' %}
+                    <td>{{ item.book_id }}</td>
+                    <td><strong>{{ item.title }}</strong></td>
+                    <td>{{ item.author or '—' }}</td>
+                {% elif table == 'book_copies' %}
+                    <td>{{ item.copy_id }}</td>
+                    <td>{{ item.barcode or '—' }}</td>
+                    <td>{{ item.number if item.number is not none else '—' }}</td>
+                    <td>{{ item.price if item.price is not none else '—' }}</td>
+                    <td>{{ item.book.title if item.book else '—' }}</td>
+                {% elif table == 'users' %}
+                    <td>{{ item.user_id }}</td>
+                    <td><strong>{{ item.full_name }}</strong></td>
+                    <td>{{ item.phone or '—' }}</td>
+                    <td>{{ item.category or '—' }}</td>
+                {% elif table == 'loans' %}
+                    <td>{{ item.loan_id }}</td>
+                    <td>{{ item.user.full_name if item.user else '—' }}</td>
+                    <td>{{ item.employee.full_name if item.employee else '—' }}</td>
+                    <td>{{ item.copy.barcode if item.copy and item.copy.barcode else (item.copy_id or '—') }}</td>
+                    <td>{{ item.issue_date or '—' }}</td>
+                    <td>{{ item.due_date or '—' }}</td>
+                    <td>{{ item.return_date or '—' }}</td>
+                    <td>
+                        {% if item.status %}
+                            <span class="badge badge-blue">{{ item.status }}</span>
+                        {% else %}
+                            <span class="empty-val">—</span>
+                        {% endif %}
+                    </td>
+                {% elif table == 'fines' %}
+                    <td>{{ item.fine_id }}</td>
+                    <td>{{ item.loan_id }}</td>
+                    <td>{{ item.days_overdue if item.days_overdue is not none else '—' }}</td>
+                    <td><strong>{{ item.total_amount if item.total_amount is not none else '—' }}</strong></td>
+                    <td>
+                        {% if item.is_paid %}
+                            <span class="badge badge-green">Оплачен</span>
+                        {% else %}
+                            <span class="badge badge-red">Не оплачен</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.created_at or '—' }}</td>
+                {% endif %}
+                <td class="actions-cell">
+                    <a href="/{{ table }}/edit/{{ item.id }}" class="btn btn-edit btn-sm">Изменить</a>
+                    <a href="/{{ table }}/delete/{{ item.id }}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Удалить запись?')">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if items|length > 10 %}
+<p class="page-subtitle" style="margin-top:12px">
+    Показаны первые 10 из {{ items|length }} записей.
+</p>
+{% endif %}
+
+<div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap">
+    <a href="/export/{{ table }}/pdf" class="btn btn-secondary">📄 Скачать PDF (все записи)</a>
+    <a href="/export/{{ table }}/xlsx" class="btn btn-secondary">📊 Скачать Excel (все записи)</a>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>Записей пока нет</p>
+    <a href="/{{ table }}/add" class="btn btn-primary">+ Добавить первую запись</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">📚 Библиотека</a>
+            <div class="nav-links">
+                <a href="/positions" class="{{ 'active' if request.path.startswith('/positions') }}">Должности</a>
+                <a href="/employees" class="{{ 'active' if request.path.startswith('/employees') }}">Сотрудники</a>
+                <a href="/books" class="{{ 'active' if request.path.startswith('/books') and not request.path.startswith('/book_copies') }}">Книги</a>
+                <a href="/book_copies" class="{{ 'active' if request.path.startswith('/book_copies') }}">Экземпляры</a>
+                <a href="/users" class="{{ 'active' if request.path.startswith('/users') }}">Пользователи</a>
+                <a href="/loans" class="{{ 'active' if request.path.startswith('/loans') }}">Выдачи</a>
+                <a href="/fines" class="{{ 'active' if request.path.startswith('/fines') }}">Штрафы</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">📚 База данных «Библиотека»</h1>
+        <p class="page-subtitle">Выберите раздел для работы с данными</p>
+    </div>
+</div>
+
+<div class="tables-grid">
+    <a href="/positions" class="table-card">
+        <div class="card-icon">💼</div>
+        <div class="card-title">Должности</div>
+        <div class="card-desc">Штатные должности сотрудников и оклады</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/employees" class="table-card">
+        <div class="card-icon">👥</div>
+        <div class="card-title">Сотрудники</div>
+        <div class="card-desc">Список работников библиотеки</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/books" class="table-card">
+        <div class="card-icon">📖</div>
+        <div class="card-title">Книги</div>
+        <div class="card-desc">Каталог книг: название и автор</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/book_copies" class="table-card">
+        <div class="card-icon">🏷️</div>
+        <div class="card-title">Экземпляры</div>
+        <div class="card-desc">Физические экземпляры книг со штрих-кодами</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/users" class="table-card">
+        <div class="card-icon">🧑‍🎓</div>
+        <div class="card-title">Пользователи</div>
+        <div class="card-desc">Читатели и их контактные данные</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/loans" class="table-card">
+        <div class="card-icon">📤</div>
+        <div class="card-title">Выдачи</div>
+        <div class="card-desc">История выдачи книг читателям</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+    <a href="/fines" class="table-card">
+        <div class="card-icon">💰</div>
+        <div class="card-title">Штрафы</div>
+        <div class="card-desc">Начисленные штрафы за просрочку</div>
+        <div class="card-arrow">Перейти →</div>
+    </a>
+</div>
+{% endblock %}
